@@ -1,17 +1,38 @@
 # Tripnexus AI
 
-Tripnexus AI is a natural-language travel planner. Describe a trip in the web app and it gathers live flight-status information, hotel research, and an AI-generated itinerary in one response.
+Tripnexus AI is a natural-language travel planner. Describe a trip in the web app to get flight guidance, hotel suggestions, and an itinerary informed by the destination's weather.
 
 ## What it does
 
 - Accepts free-form travel requests and suggested destination prompts.
-- Searches flight information with AviationStack and resolves city/country names to airport codes.
+- Uses airport and airline information from AviationStack to suggest routes and estimate fares.
 - Searches for hotel information with Tavily.
-- Uses a Groq-hosted language model to create an itinerary and final travel response.
+- Uses the chat model selected in `backend.py` to write the itinerary and final travel response.
 - Saves conversation state through a LangGraph PostgreSQL checkpointer.
 - Provides a responsive FastAPI web interface with copy and PDF-download actions.
 
-Flight search results are live flight/status data, not ticket fares. Hotel results are web-search suggestions, not bookings.
+Flight prices are estimates. Hotel suggestions come from web search.
+
+## Project workflow
+
+The web app sends the trip request and an optional thread ID to FastAPI. The planner reuses that ID or creates one, then runs the five agents in sequence. LangGraph saves checkpoints in PostgreSQL under that thread ID.
+
+```mermaid
+flowchart TD
+    request["Trip request"] --> api["FastAPI · POST /api/travel"]
+    api --> run["run_travel_agent"]
+    run -.-> db[("PostgreSQL checkpoints")]
+    run --> flight_agent["Flight agent"]
+    flight_agent --> hotel_agent["Hotel agent"]
+    hotel_agent --> weather_agent["Weather agent"]
+    weather_agent --> itinerary_agent["Itinerary agent combines flight, hotel and weather results"]
+    itinerary_agent --> final_agent["Final agent writes the travel response"]
+    final_agent --> response["API returns the answer, itinerary, research and thread ID"]
+
+    flight_agent -.-> aviation["AviationStack MCP · airports and airlines"]
+    hotel_agent -.-> search["Tavily MCP · hotel search"]
+    weather_agent -.-> weather["OpenWeather MCP · current conditions and forecast"]
+```
 
 ## Stack
 
