@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripnexus AI — Your next great escape</title>
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Plan thoughtful trips with a personal AI travel planner.">
+
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <!-- Purely decorative background; the page content remains above it. -->
+    <div class="page-bg">
+        <div class="gradient-circle circle-1"></div>
+        <div class="gradient-circle circle-2"></div>
+        <div class="gradient-circle circle-3"></div>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Tripnexus AI home">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <span class="brand-name">tripnexus<span>AI</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#planner">Plan a trip</a>
+            <a href="#how-it-works">How it works</a>
+        </nav>
+        <div class="header-status"><span class="status-dot"></span> AI planner online</div>
+    </header>
+
+    <main class="app-container">
+
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-mark">✳</span> YOUR NEXT CHAPTER, ELSEWHERE</p>
+                <h1 id="hero-title">Less scrolling.<br>More<br><em>somewhere.</em></h1>
+                <p class="hero-description">
+                    Tell us what you’re dreaming of. We’ll bring the flights, stays, and little
+                    moments together into one thoughtful plan.
+                </p>
+                <a class="hero-cta" href="#planner">Start planning <span aria-hidden="true">↘</span></a>
+                <div class="hero-promises">
+                    <span><b>✦</b> Made around you</span>
+                    <span><b>↗</b> From takeoff to day plans</span>
+                </div>
+            </div>
+            <!-- The skyline and dunes are CSS shapes so this panel needs no image request. -->
+            <aside class="hero-visual" aria-label="Travel inspiration: Dubai at golden hour">
+                <div class="visual-topline">
+                    <span class="visual-label">✦ &nbsp;A PLACE TO BEGIN</span>
+                    <span class="visual-index">01 / 04</span>
+                </div>
+                <div class="visual-sun" aria-hidden="true"></div>
+                <div class="skyline" aria-hidden="true">
+                    <span class="building building-short"></span>
+                    <span class="building building-mid"></span>
+                    <span class="building building-wide"></span>
+                    <span class="building building-tall"></span>
+                    <span class="building building-slim"></span>
+                    <span class="building building-low"></span>
+                    <span class="building building-mid building-right"></span>
+                </div>
+                <div class="landscape landscape-back" aria-hidden="true"></div>
+                <div class="landscape landscape-front" aria-hidden="true"></div>
+                <div class="visual-caption">
+                    <div><p>GOLDEN HOUR, UAE</p><h2>Dubai, at your pace.</h2></div>
+                    <span class="visual-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div class="visual-note"><span aria-hidden="true">✳</span><div><strong>Made for you</strong><small>Not another cookie-cutter trip</small></div></div>
+            </aside>
+        </section>
+
+        <!-- Input, loading, result, and error IDs are consumed by static/scripts.js. -->
+        <section id="planner" class="planner-card" aria-labelledby="planner-title">
+            <div class="planner-heading">
+                <div class="step-number" aria-hidden="true">01</div>
+                <div class="planner-heading-copy">
+                    <p class="section-kicker">YOUR TRIP, YOUR WAY</p>
+                    <h2 id="planner-title">Where to next?</h2>
+                    <p>Start with a destination, a budget, or just a feeling.</p>
+                </div>
+                <div class="status-pill"><span class="status-dot"></span> Ready when you are</div>
+            </div>
+            <div class="input-area">
+                <label class="input-label" for="userInput">Tell us about the trip you have in mind</label>
+                <textarea
+                    id="userInput"
+                    rows="3"
+                    placeholder="A week in Dubai from India, with great food, a comfortable hotel, and a little desert adventure..."
+                    aria-describedby="input-hint"
+                ></textarea>
+                <div class="input-footer">
+                    <p id="input-hint"><span>↵</span> Press Ctrl + Enter to plan</p>
+                    <button id="sendBtn" type="button" onclick="sendMessage()">
+                        <span id="btnText">Build my trip <b>↗</b></span>
+                        <span id="btnLoader" class="loader hidden" aria-label="Planning your trip"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="prompt-divider"><span>OR PICK A STARTING POINT</span></div>
+            <div class="quick-prompts" aria-label="Suggested travel prompts">
+                <button type="button" onclick="setPrompt('Plan a complete 7 days Japan trip from India including flights, hotels and sightseeing under 2 lakhs.')">
+                    <span class="prompt-icon prompt-japan">◉</span>
+                    <span><strong>Japan</strong><small>Culture &amp; city lights</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Plan a 5 days Dubai trip from India with flights, hotels and sightseeing.')">
+                    <span class="prompt-icon prompt-dubai">☼</span>
+                    <span><strong>Dubai</strong><small>Sun, souks &amp; skyline</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Plan a 7 days Thailand trip from India with budget hotels and sightseeing.')">
+                    <span class="prompt-icon prompt-thailand">⌁</span>
+                    <span><strong>Thailand</strong><small>Island time &amp; street food</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Plan a 6 days Bali trip from India with flights, beach hotels and sightseeing.')">
+                    <span class="prompt-icon prompt-bali">◌</span>
+                    <span><strong>Bali</strong><small>Beaches &amp; island escapes</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Plan a 7 days Europe trip from India covering Paris and Switzerland, including flights and hotels.')">
+                    <span class="prompt-icon prompt-europe">✦</span>
+                    <span><strong>Europe</strong><small>Paris, Alps &amp; old-world charm</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Plan a 7 days Australia trip from India including flights, hotels and sightseeing.')">
+                    <span class="prompt-icon prompt-australia">✧</span>
+                    <span><strong>Australia</strong><small>Coastal cities &amp; wild wonders</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Plan a 5 days Maldives trip from India with flights, resort stays and water activities.')">
+                    <span class="prompt-icon prompt-maldives">≈</span>
+                    <span><strong>Maldives</strong><small>Resorts &amp; turquoise lagoons</small></span><b class="prompt-arrow">↗</b>
+                </button>
+                <button type="button" onclick="setPrompt('Give me all country flight info from India.')">
+                    <span class="prompt-icon prompt-flights">✈</span>
+                    <span><strong>Explore flights</strong><small>See where you can go</small></span><b class="prompt-arrow">↗</b>
+                </button>
+            </div>
+        </section>
+
+        <!-- A short product explainer; it does not trigger planner behavior. -->
+        <section id="how-it-works" class="how-it-works" aria-label="How Tripnexus works">
+            <div class="how-heading">
+                <p class="section-kicker">A BETTER WAY TO GET THERE</p>
+                <h2>From daydream to departure.</h2>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card"><span>01</span><div><h3>Tell us the idea</h3><p>Share where, when, and what matters to you.</p></div></article>
+                <article class="step-card"><span>02</span><div><h3>We connect the dots</h3><p>Flights, stays, and experiences come together.</p></div></article>
+                <article class="step-card"><span>03</span><div><h3>Make it yours</h3><p>Get a clear itinerary you can copy or take with you.</p></div></article>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section hidden" aria-labelledby="result-title">
+
+            <div class="result-header">
+                <div>
+                    <p class="section-kicker">YOUR ITINERARY IS HERE</p>
+                    <h2 id="result-title">A trip with your name on it.</h2>
+                    <p id="threadInfo">Thread ID: -</p>
+                </div>
+
+                <div class="result-actions">
+                    <button class="copy-btn" type="button" onclick="copyResult()">Copy plan</button>
+                    <button class="download-btn" type="button" onclick="downloadPDF()">Download PDF</button>
+                </div>
+            </div>
+
+            <div id="pdfContent" class="pdf-content">
+                <h1 class="pdf-title">Your Tripnexus travel plan</h1>
+                <div id="resultBox" class="result-box"></div>
+            </div>
+
+        </section>
+
+        <section id="errorBox" class="error-box hidden" role="alert" aria-live="polite"></section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="/">tripnexus<span>AI</span></a>
+        <p>Go somewhere. We’ll help you get there.</p>
+        <span class="footer-credit">Thoughtfully planned with AI</span>
+    </footer>
+
+    <!-- Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- PDF Download Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Your Custom JS -->
+    <script src="/static/scripts.js"></script>
+
+</body>
+</html>

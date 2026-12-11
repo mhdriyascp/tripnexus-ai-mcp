@@ -1,0 +1,1 @@
+"""Test support package; the current smoke test uses live services."""
